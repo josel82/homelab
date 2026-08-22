@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: linkding
+  name: linkding-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: linkding
+  template:
+    metadata:
+      labels:
+        app: linkding
+    spec:
+      containers:
+      - image: ghcr.io/sissbruecker/linkding:1.46.2-plus-alpine
+        name: linkding
+        ports:
+        - containerPort: 9090
+        volumeMounts:
+        - mountPath: "/etc/linkding/data"
+          name: data
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: linkding-pvc
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
