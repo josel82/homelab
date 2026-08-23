@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: expense-tracker  
+  name: expense-tracker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: expense-tracker
+      category: automation
+  template:
+    metadata:
+      labels:
+        app: expense-tracker
+        category: automation  
+    spec:
+      containers:
+      - image: ghcr.io/josel82/expense-tracker:v1.0.1
+        name: expense-tracker
+        ports:
+        - containerPort: 80
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
