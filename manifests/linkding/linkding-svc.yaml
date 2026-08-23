@@ -7,8 +7,8 @@ metadata:
 spec:
   ports:
   - port: 9090
-    protocol: TCP
     targetPort: 9090
+    nodePort: 30001
   selector:
     app: linkding
-  type: LoadBalancer
+  type: NodePort
