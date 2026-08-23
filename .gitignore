@@ -1,0 +1,20 @@
+# --- Kubernetes Secrets & Sensitive Files ---
+*secret*
+*secrets*
+*.key
+*.pem
+*.pfx
+
+# --- Environment & Configs ---
+.env
+.env.*
+*.local
+
+# Linux
+~
+
+# --- IDEs & Editors ---
+# VS Code
+.vscode/
+# JetBrains
+.idea/
