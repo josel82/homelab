@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app: expense-tracker-np
+  name: expense-tracker-np
+  namespace: automation
+spec:
+  ports:
+  - port: 9000
+    protocol: TCP
+    targetPort: 80
+  selector:
+    app: expense-tracker
+    category: automation
+  type: LoadBalancer
