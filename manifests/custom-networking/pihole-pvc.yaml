@@ -2,7 +2,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: pihole-pvc
-  namespace: custom-networking
+  namespace: pihole 
 spec:
   accessModes:
     - ReadWriteOnce

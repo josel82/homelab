@@ -3,7 +3,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: pihole-cm
-  namespace: custom-networking
+  namespace: pihole 
 data:
   tz: "Europe/Dublin"
   dns_lm: "ALL"	
