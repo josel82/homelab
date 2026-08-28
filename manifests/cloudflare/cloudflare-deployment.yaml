@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: cloudflared
+  name: cloudflared
+  namespace: cloudflare
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cloudflared
+  template:
+    metadata:
+      labels:
+        app: cloudflared
+    spec:
+      containers:
+      - image: cloudflare/cloudflared:1910-733bfb939963
+        name: cloudflared
+        envFrom:
+        - secretRef:
+            name: cloudflare
+        args:
+        - tunnel
+        - --no-autoupdate
+        - run 
