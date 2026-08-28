@@ -4,6 +4,7 @@ metadata:
   labels:
     app: expense-tracker  
   name: expense-tracker
+  namespace: automation
 spec:
   replicas: 1
   selector:
@@ -17,10 +18,13 @@ spec:
         category: automation  
     spec:
       containers:
-      - image: ghcr.io/josel82/expense-tracker:v1.0.1
+      - image: ghcr.io/josel82/expense-tracker:v1.1.0
         name: expense-tracker
         ports:
         - containerPort: 80
+        env:
+        - name: VITE_N8N_WEBHOOK_URL
+          value: "https://hooks.kernelcloud.work/webhook/upload-transactions"
   strategy:
     type: RollingUpdate
     rollingUpdate:
