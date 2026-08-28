@@ -18,13 +18,21 @@ spec:
         category: automation  
     spec:
       containers:
-      - image: ghcr.io/josel82/expense-tracker:v1.1.0
+      - image: ghcr.io/josel82/expense-tracker:v1.2.0
         name: expense-tracker
         ports:
         - containerPort: 80
         env:
         - name: VITE_N8N_WEBHOOK_URL
-          value: "https://hooks.kernelcloud.work/webhook/upload-transactions"
+          valueFrom:
+            secretKeyRef:
+              name: expense-tracker-secret
+              key: VITE_N8N_WEBHOOK_URL
+        - name: VITE_N8N_AUTH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: expense-tracker-secret
+              key: VITE_N8N_AUTH_TOKEN
   strategy:
     type: RollingUpdate
     rollingUpdate:
