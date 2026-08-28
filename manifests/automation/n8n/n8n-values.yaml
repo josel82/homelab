@@ -41,7 +41,7 @@ config:
   - name: N8N_CORS_ENABLED
     value: "true"
   - name: N8N_CORS_ORIGINS
-    value: "https://uploader.kernelcloud.work"
+    value: "*"
 
 # ----- Webhook config -----
 webhook:
