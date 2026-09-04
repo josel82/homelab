@@ -1,0 +1,15 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: gateway 
+  namespace: infrastructure
+spec:
+  gatewayClassName: traefik
+  listeners:
+  - protocol: HTTP
+    port: 8000
+    name: http 
+    allowedRoutes:
+      namespaces:
+        from: All
+
