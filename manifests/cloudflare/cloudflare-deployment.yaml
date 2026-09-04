@@ -18,9 +18,12 @@ spec:
       containers:
       - image: cloudflare/cloudflared:1910-733bfb939963
         name: cloudflared
-        envFrom:
-        - secretRef:
-            name: cloudflare
+        env:
+        - name: TUNNEL_TOKEN
+          valueFrom:
+            secretKeyRef:
+              name: cloudflare
+              key: token
         args:
         - tunnel
         - --no-autoupdate
