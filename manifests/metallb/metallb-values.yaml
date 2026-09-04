@@ -1,0 +1,6 @@
+# Deploy MetalLB using the native BGP implementation (without FRR)
+speaker:
+  frr:
+    enabled: false
+frrk8s:
+  enabled: false
