@@ -4,6 +4,7 @@
 *.key
 *.pem
 *.pfx
+certificates/
 
 # --- Environment & Configs ---
 .env
@@ -18,3 +19,6 @@
 .vscode/
 # JetBrains
 .idea/
+
+# VIM Bkp files
+.swp
