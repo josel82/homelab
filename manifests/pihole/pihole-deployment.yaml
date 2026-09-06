@@ -4,6 +4,7 @@ metadata:
   labels:
     app: pihole
   name: pihole
+  namespace: pihole
 spec:
   replicas: 1
   selector:
@@ -26,15 +27,19 @@ spec:
         - containerPort: 53
           protocol: TCP
           name: dns-tcp
-        - containerPort: 8082
-          protocol: TCP
-          name: http
+#        - containerPort: 8082
+#          protocol: TCP
+#          name: http
         - containerPort: 9443
           protocol: TCP
           name: https
         volumeMounts:
-        - mountPath: "/etc/pihole"
-          name: data
+        - name: data
+          mountPath: "/etc/pihole"
+        - name: pihole-tls
+          mountPath: /etc/pihole/tls.pem
+          subPath: tls.pem  # Important: mount as single file
+          readOnly: true
         env:
           - name: TZ
             valueFrom:
@@ -60,6 +65,10 @@ spec:
       - name: data
         persistentVolumeClaim:
           claimName: pihole-pvc
+      - name: pihole-tls
+        secret:
+          secretName: pihole-tls
+          defaultMode: 0644
   strategy:
     type: RollingUpdate
     rollingUpdate:

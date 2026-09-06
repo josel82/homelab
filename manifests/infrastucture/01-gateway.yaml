@@ -6,10 +6,19 @@ metadata:
 spec:
   gatewayClassName: traefik
   listeners:
-  - protocol: HTTP
+  - name: http
+    protocol: HTTP
     port: 8000
-    name: http 
     allowedRoutes:
+      namespaces:
+        from: All
+  - name: https
+    protocol: TLS  # NOT HTTPS
+    port: 8443
+    hostname: "pihole.servershack.local"
+    tls:
+      mode: Passthrough
+    allowedRoutes:  # ← ADD THIS
       namespaces:
         from: All
 
