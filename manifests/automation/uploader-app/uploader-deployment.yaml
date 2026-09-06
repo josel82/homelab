@@ -2,36 +2,36 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   labels:
-    app: expense-tracker  
-  name: expense-tracker
+    app: uploader-app  
+  name: uploader-app
   namespace: automation
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: expense-tracker
+      app: uploader-app
       category: automation
   template:
     metadata:
       labels:
-        app: expense-tracker
+        app: uploader-app
         category: automation  
     spec:
       containers:
       - image: ghcr.io/josel82/expense-tracker:v1.2.0
-        name: expense-tracker
+        name: uploader-app
         ports:
         - containerPort: 80
         env:
         - name: VITE_N8N_WEBHOOK_URL
           valueFrom:
             secretKeyRef:
-              name: expense-tracker-secret
+              name: uploader-secret
               key: VITE_N8N_WEBHOOK_URL
         - name: VITE_N8N_AUTH_TOKEN
           valueFrom:
             secretKeyRef:
-              name: expense-tracker-secret
+              name: uploader-secret
               key: VITE_N8N_AUTH_TOKEN
   strategy:
     type: RollingUpdate

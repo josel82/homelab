@@ -4,7 +4,8 @@
 *.key
 *.pem
 *.pfx
-
+certificates/
+*tls*
 # --- Environment & Configs ---
 .env
 .env.*
@@ -18,3 +19,9 @@
 .vscode/
 # JetBrains
 .idea/
+
+# VIM Bkp files
+.swp
+
+# MacOS
+.DS_Store

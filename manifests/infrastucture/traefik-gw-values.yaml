@@ -1,0 +1,14 @@
+# Enable Gateway API provider cleanly
+providers:
+  kubernetesGateway:
+    enabled: true
+  kubernetesCRD:
+    enabled: true
+
+# Disable chart-default resources so your 01-gateway.yaml is the sole authority
+gatewayClass:
+  enabled: false
+
+gateway:
+  enabled: false
+
