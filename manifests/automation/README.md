@@ -47,7 +47,7 @@ helm install n8n oci://ghcr.io/n8n-io/n8n-helm-chart/n8n -f n8n/n8n-values.yaml 
 
 To apply any changes 
 ```bash
-helm upgrade n8n oci://ghcr.io/n8n-io/n8n-helm-chart/n8n -f n8n/8n-values.yaml --namespace automation
+helm upgrade n8n oci://ghcr.io/n8n-io/n8n-helm-chart/n8n -f n8n/n8n-values.yaml --namespace automation
 ```
 ---
 
