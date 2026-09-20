@@ -1,25 +1,53 @@
-# Monitoring Stack
+# Prometheus Stack
 
-As a monitoring stack for my cluster I have deployed [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts/blob/main/charts/kube-prometheus-stack/README.md)
-
-1. Create the namespace
+## Installing the release
 ```bash
-kubectl apply -f monitoring-namespace.yaml
+helm install kube-prometheus-stack oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack -n monitoring --create-namespace --values values
 ```
 
-2. Install the helm chart
+## Set resource limits for prometheus:
 ```bash
-helm install kube-prometheus-stack \
-oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack \
---namespace monitoring \
---values values.yaml
-```
-to apply changes in the `values.yaml` file
-```bash
-helm upgrade --namespace monitoring kube-prometheus-stack oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack --values values.yaml
+kubectl patch prometheus -n monitoring kube-prometheus-stack-prometheus --type='json' -p='[
+  {"op": "add", "path": "/spec/resources", "value": {
+    "requests": {"cpu": "100m", "memory": "1Gi"},
+    "limits": {"cpu": "500m", "memory": "2Gi"}
+  }}
+]'
 ```
 
-3. Create HTTP route for Grafana svc
+## Upgrade the deployment
 ```bash
- apply -n monitoring -f 01-routes.yaml
+helm upgrade kube-prometheus-stack oci://ghcr.io/prometheus-community/charts/kube-prometheus-stack -n monitoring --values values.yaml
 ```
+## Notes:
+kube-prometheus-stack has been installed. Check its status by running:
+
+```bash
+kubectl --namespace monitoring get pods -l "release=prometheus-stack"
+kubectl --namespace monitoring get pods -l "release=prometheus-stack"
+```
+
+## Get Grafana 'admin' user password by running:
+
+```bash
+kubectl --namespace monitoring get secrets kube-prometheus-stack-grafana -o jsonpath="{.data.admin-password}" | base64 -d ; echo
+```
+
+## Access Grafana local instance:
+
+```bash
+export POD_NAME=$(kubectl --namespace monitoring get pod -l "app.kubernetes.io/name=grafana,app.kubernetes.io/instance=prometheus-stack" -oname)
+kubectl --namespace monitoring port-forward $POD_NAME 3000
+```
+
+## Get your grafana admin user password by running:
+
+```bash
+kubectl get secret --namespace monitoring -l app.kubernetes.io/component=admin-secret -o jsonpath="{.items[0].data.admin-password}" | base64 --decode ; echo
+```
+
+Visit https://github.com/prometheus-operator/kube-prometheus for instructions on how to create & configure Alertmanager and Prometheus instances using the Operator.
+
+
+
+
