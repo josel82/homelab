@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: mealie
+  name: mealie
+  namespace: mealie
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mealie
+  template:
+    metadata:
+      labels:
+        app: mealie
+    spec:
+      containers:
+      - image: ghcr.io/mealie-recipes/mealie:v3.31.0
+        name: mealie
+        resources:
+          limits:
+            memory: "1000M"
+        ports:
+        - containerPort: 9000
+        env:
+        - name: ALLOW_SIGNUP
+          value: "false"
+        - name: PUID
+          value: "1000"
+        - name: PGID
+          value: "1000"
+        - name: TZ
+          value: "Europe/Dublin"
+        - name: BASE_URL
+          value: "https://mealie.kernelcloud.work"
+        volumeMounts:
+        - name: data
+          mountPath: "/app/data"
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: mealie-pvc
+  strategy:
+    type: Recreate
