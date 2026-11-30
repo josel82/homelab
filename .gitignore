@@ -13,6 +13,11 @@ certificates/
 
 # Linux
 ~
+# MacOS
+.DS_Store
+# Tests
+test/
+
 
 # --- IDEs & Editors ---
 # VS Code
@@ -23,5 +28,3 @@ certificates/
 # VIM Bkp files
 .swp
 
-# MacOS
-.DS_Store
