@@ -7,7 +7,10 @@ This deploys Firefly III, PostgreSQL, and the data importer into the `firefly` n
 - `kubectl` connected to your cluster
 - Helm 3
 - Gateway API CRDs and a Gateway already installed
-- NFS directories exported and writable by the pods
+- NFS directories exported and writable by the pods:
+  - `/srv/homelab-data/firefly/postgres`
+  - `/srv/homelab-data/firefly/backup`
+  - `/srv/homelab-data/firefly/attachments`
 - A `values.yaml` configured for this installation
 
 Do not commit passwords, app keys, or cloud credentials to Git. Keep any Secret manifests containing real values out of version control.
@@ -91,7 +94,52 @@ helm upgrade --install firefly-iii firefly-iii/firefly-iii-stack \
   -f values.yaml
 ```
 
+### Applying changes
+
+```bash
+helm upgrade firefly-iii firefly-iii/firefly-iii-stack \
+  --namespace firefly \
+  --version 0.10.2 \
+  -f values.yaml
+```
+
 The chart's pre-upgrade backup hook can block later upgrades if the backup job fails. Check the release and backup job output before retrying an upgrade.
+
+## Cloudflare HTTPS forwarding middleware
+
+Cloudflare terminates public HTTPS and forwards requests through the Tunnel to Traefik over HTTP. The middleware sets the forwarded protocol and port so Firefly III generates public URLs using HTTPS on port 443, rather than the internal HTTP port 80. The HTTPRoute references this middleware using Traefik's Gateway API `ExtensionRef`.
+
+Create `firefly-https-header.yaml`:
+
+```yaml
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: firefly-https-header
+  namespace: firefly
+spec:
+  headers:
+    customRequestHeaders:
+      X-Forwarded-Proto: "https"
+      X-Forwarded-Port: "443"
+```
+
+Apply the middleware before applying the Firefly HTTPRoute:
+
+```bash
+kubectl apply -f firefly-https-header.yaml
+```
+
+The Firefly route in `http-route.yaml` must include this filter under its rule:
+
+```yaml
+filters:
+  - type: ExtensionRef
+    extensionRef:
+      group: traefik.io
+      kind: Middleware
+      name: firefly-https-header
+```
 
 ## HTTP Routes
 

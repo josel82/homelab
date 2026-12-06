@@ -20,6 +20,12 @@ spec:
     - path:
         type: PathPrefix
         value: /
+    filters:
+    - type: ExtensionRef 
+      extensionRef:
+        group: traefik.io
+        kind: Middleware
+        name: firefly-https-header
     backendRefs:
     - name: firefly-iii
       port: 80
