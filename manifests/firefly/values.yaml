@@ -24,7 +24,10 @@ firefly-iii:
     existingSecret: firefly-app
     env:
       TZ: "Europe/Dublin"
+      LANG: "en_GB.UTF-8"
+      LC_ALL: "en_GB.UTF-8"
       DEFAULT_LANGUAGE: "en_GB"
+      DEFAULT_LOCALE: "en_GB"
       DB_CONNECTION: pgsql
       DB_DATABASE: firefly
       DB_USERNAME: firefly
