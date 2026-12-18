@@ -48,6 +48,8 @@ kubectl get secret --namespace monitoring -l app.kubernetes.io/component=admin-s
 
 Visit https://github.com/prometheus-operator/kube-prometheus for instructions on how to create & configure Alertmanager and Prometheus instances using the Operator.
 
-
+## Grafana dashboard
+I am using a pre-made grafana dashboard which is available at:
+https://github.com/mischavandenburg/lab/blob/main/kubernetes/grafana/dashboards/simple-namespace-overview.json
 
 
