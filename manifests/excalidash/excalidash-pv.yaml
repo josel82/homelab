@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: excalidash-pv
+spec:
+  accessModes:
+  - ReadWriteOnce
+  capacity:
+    storage: 1Gi
+  nfs:
+    path: /srv/homelab-data/excalidash
+    server: 192.168.0.202
+  persistentVolumeReclaimPolicy: Retain
+  volumeMode: Filesystem
